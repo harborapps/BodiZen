@@ -10,6 +10,8 @@ class TabDef {
 const allTabs = [
   TabDef('goals', 'Goals', Icons.check_circle_outline),
   TabDef('fitness', 'Fitness', Icons.fitness_center),
+  TabDef('breathe', 'Breathe', Icons.air),
+  TabDef('health', 'Health', Icons.favorite_border),
 ];
 
 TabDef tabDef(String id) => allTabs.firstWhere((t) => t.id == id);

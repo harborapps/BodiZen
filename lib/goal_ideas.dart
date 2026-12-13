@@ -27,7 +27,7 @@ const _strength3 = GoalIdea('3 strength workouts a week', 'Any workout from the 
 const _morningStretch = GoalIdea('5-minute morning stretch', 'Neck, shoulders, back and hips, gently, after you get up.', imp: 6);
 const _walk = GoalIdea('Walk 20 minutes', 'Any pace that feels good. Outside if you can.', imp: 6);
 const _weighIn = GoalIdea('Weigh in once a week', 'Same morning routine each time, then log it under Body. Watch the trend, not single days.', rep: 'weekly', imp: 4, adultOnly: true, link: 'weigh');
-const _calm = GoalIdea('One calm minute a day', 'Use the Calm timer on the Fitness tab. Slow breaths, nothing else.', imp: 5, link: 'calm');
+const _calm = GoalIdea('One calm minute a day', 'Any pattern on the Breathe tab. Slow breaths, nothing else.', imp: 5, link: 'calm');
 
 const ideaGroups = <IdeaGroup>[
   IdeaGroup('Strength', Icons.fitness_center, [
@@ -43,21 +43,23 @@ const ideaGroups = <IdeaGroup>[
   IdeaGroup('Cardio', Icons.directions_walk, [
     _walk,
     GoalIdea('Take the stairs', 'Every time there is a choice between stairs and a lift.', imp: 3),
-    GoalIdea('Two brisk walks or bike rides a week', 'Fast enough that talking takes a little effort, for 30 minutes.', rep: 'days', rdays: [2, 6]),
+    GoalIdea('Two brisk walks or bike rides a week', 'Fast enough that talking takes a little effort, for 30 minutes. Log it with Log cardio in the Tracker.', rep: 'days', rdays: [2, 6], link: 'cardio'),
   ]),
   IdeaGroup('Body', Icons.monitor_weight_outlined, [
     _weighIn,
     GoalIdea('Log waist and hips this week', 'Use a soft tape, relaxed, not pulled tight. Add it under Body.', rep: '', days: 7, imp: 3, adultOnly: true, link: 'measure'),
-    GoalIdea('Stand up and move every hour', 'Two minutes of moving for every hour of sitting.', imp: 4),
+    GoalIdea('Stand up and move every hour', 'Take a desk break (Health tab). Turn on break reminders so you don\'t have to remember.', imp: 4, link: 'desk'),
+    GoalIdea('Check blood pressure twice a week', 'Same time of day, seated and rested. Log it under Health, Blood pressure.', rep: 'days', rdays: [2, 6], imp: 5, adultOnly: true, link: 'bp'),
   ]),
   IdeaGroup('Recovery', Icons.bedtime_outlined, [
     GoalIdea('Lights out on time', 'Muscles repair and energy refills while you sleep.', imp: 6),
-    GoalIdea('Water with every meal', 'A full glass each time. Easy to remember, easy to keep.', imp: 4),
+    GoalIdea('Drink your daily water', 'Tap a glass on the Health tab each time you drink. Ticks itself when you reach your goal.', imp: 4, link: 'water'),
     GoalIdea('One full rest day a week', 'Rest is part of training. Light walking is fine.', rep: 'weekly', imp: 3),
   ]),
   IdeaGroup('Calm', Icons.spa_outlined, [
     _calm,
-    GoalIdea('Three slow breaths before meals', 'In through the nose, long breath out. Helps you slow down and digest.', imp: 3),
+    GoalIdea('Box breathing before work', 'Three minutes of box breathing on the Breathe tab to start the day focused.', rep: 'days', rdays: [1, 2, 3, 4, 5], imp: 4, link: 'calm'),
+    GoalIdea('4-7-8 breathing at bedtime', 'One or two minutes on the Breathe tab to wind down.', imp: 4, link: 'calm'),
     GoalIdea('A walk without headphones', 'Twenty minutes of just noticing what is around you.', rep: 'weekly', imp: 3),
   ]),
 ];
@@ -97,7 +99,7 @@ List<(GoalIdea, String)> pickedForYou(Store p) {
   }
 
   final calm = (p.getStringList('calm_log') ?? <String>[]).where((d) => _daysSince(d) < 7).length;
-  if (calm == 0) out.add((_calm, 'No calm minutes this week. One minute a day takes the edge off stress.'));
+  if (calm == 0) out.add((_calm, 'No breathing sessions this week. One minute a day takes the edge off stress.'));
 
   if (out.length < 3) out.add((_walk, 'Walking is the simplest way to move more every day.'));
   return out.take(3).toList();
@@ -158,7 +160,7 @@ class _GoalIdeasState extends State<GoalIdeas> {
         SizedBox(height: 8),
         _Step(Icons.flag_outlined, 'Pick something your body will thank you for: a workout rhythm, a stretch habit, a walk, sleep or a calm minute.'),
         _Step(Icons.event_repeat, 'Make it one day, a few weeks, or repeating days. You get gentle reminders, more for the ones that matter most.'),
-        _Step(Icons.check_circle_outline, 'Tick it off each time. Workout, calm and weigh-in goals tick themselves when you do them in the app. Missing one day is fine; a streak only resets after two missed days in a row.'),
+        _Step(Icons.check_circle_outline, 'Tick it off each time. Workout, breathing, water, desk-break and weigh-in goals tick themselves when you do them in the app. Missing one day is fine; a streak only resets after two missed days in a row.'),
       ]);
 
   @override

@@ -11,7 +11,7 @@ const challenges = <(String, String)>[
   ('Water first', 'Drink a full glass of water before anything else.'),
   ('Lights out on time', 'Go to bed at your planned time.'),
   ('Phone out of the bedroom', 'Charge your phone outside the bedroom each night.'),
-  ('Calm minute', 'Do the one-minute Calm timer once a day.'),
+  ('Calm minute', 'Do one minute of breathing on the Breathe tab once a day.'),
   ('Easy evening stretch', 'Spend five minutes loosening whatever feels tight before bed.'),
 ];
 

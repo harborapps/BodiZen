@@ -1,4 +1,3 @@
-import 'calm.dart';
 import 'goal_actions.dart';
 import 'planner.dart';
 import 'review.dart';
@@ -8,7 +7,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle, HapticFeedback;
 import 'store.dart';
-import 'body.dart';
+import 'tracker.dart';
 import 'common.dart';
 import 'figure.dart';
 import 'relief.dart';
@@ -50,7 +49,7 @@ Future<List<Exercise>> loadExercises() async {
       .toList();
 }
 
-/// Container with two sub-tabs: Workouts and Body.
+/// Fitness tab: Workouts, Tracker and (optional) Relief. Body, water and blood pressure live in the Health tab.
 class FitnessPage extends StatelessWidget {
   final Store prefs;
   final String? sex;
@@ -59,18 +58,16 @@ class FitnessPage extends StatelessWidget {
   const FitnessPage({super.key, required this.prefs, required this.sex, required this.teen, required this.onSex});
   @override
   Widget build(BuildContext context) {
-    final calm = extraOn(prefs, 'calm');
     final relief = extraOn(prefs, 'relief');
     return DefaultTabController(
-      key: ValueKey('fit$calm$relief'),
-      length: 2 + (calm ? 1 : 0) + (relief ? 1 : 0),
+      key: ValueKey('fit$relief'),
+      length: 2 + (relief ? 1 : 0),
       child: Column(children: [
-        TabBar(tabs: [const Tab(text: 'Workouts'), const Tab(text: 'Body'), if (calm) const Tab(text: 'Calm'), if (relief) const Tab(text: 'Relief')]),
+        TabBar(tabs: [const Tab(text: 'Workouts'), const Tab(text: 'Tracker'), if (relief) const Tab(text: 'Relief')]),
         Expanded(
           child: TabBarView(children: [
             ExercisePage(prefs: prefs, sex: sex, teen: teen, onSex: onSex),
-            BodyPage(prefs: prefs, sex: sex, teen: teen, onSex: onSex),
-            if (calm) CalmPage(prefs: prefs),
+            TrackerPage(prefs: prefs),
             if (relief) ReliefPage(prefs: prefs),
           ]),
         ),
@@ -326,6 +323,17 @@ class _ExercisePageState extends State<ExercisePage> {
                 secondary: IconButton(icon: const Icon(Icons.info_outline), onPressed: () => _open(e)),
               ),
             )),
+        FilledButton.tonalIcon(
+          onPressed: () async {
+            final msg = await Navigator.push<String>(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => LiveWorkoutPage(prefs: widget.prefs, title: "Today's workout", items: [for (final e in sessionEx) TItem(ex: e.id, name: e.name, kind: e.seconds > 0 ? 'hold' : 'reps')])));
+            if (msg != null && context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+          },
+          icon: const Icon(Icons.edit_note),
+          label: const Text('Track sets, reps and weights'),
+        ),
         OutlinedButton.icon(onPressed: _finish, icon: const Icon(Icons.flag_outlined), label: Text('Finish workout (${done.length}/${sessionEx.length} done)')),
       ],
       const SizedBox(height: 18),

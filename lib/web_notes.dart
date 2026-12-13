@@ -11,6 +11,7 @@ class UpdateNote {
 
 /// Newest first. Only the latest five are shown.
 const updateNotes = <UpdateNote>[
+  UpdateNote('b0.5', 'Tracker, breathing, water, blood pressure and desk breaks', 'Fitness has a new Tracker for sets, reps, weights and cardio, with last time\'s numbers, routines, a rest timer and personal bests. A new Breathe tab has six guided patterns. A new Health tab holds Body, Water (with reminders), Blood pressure (with a PDF report for your doctor) and Desk breaks (stretch and posture reminders). Goals can tick themselves from all of them.'),
   UpdateNote('b0.4', 'Goals that tick themselves', 'Link a goal to a workout, the Calm timer, a weigh-in or measurements, and it ticks itself when you do it. Exercises added to goals tick when you check them off in a workout.'),
   UpdateNote('b0.3', 'Goal ideas', 'The Goals tab now explains how it works and suggests body and health goals, some picked from your own week (workouts, weigh-ins, calm minutes). Add any of them with one tap.'),
   UpdateNote('b0.2', 'A new look', 'BodiZen has its own logo and start-up animation: a calm, strong figure with a brain you can see, in warm sand and teal. You can turn the animation off in Settings.'),

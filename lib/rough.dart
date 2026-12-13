@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'calm.dart';
+import 'breathe.dart';
 import 'common.dart';
 import 'planner.dart';
 import 'store.dart';
@@ -74,7 +74,7 @@ class _RoughDayPageState extends State<RoughDayPage> {
         const SizedBox(height: 14),
         const Text('Today, the plan is smaller. Pick whatever feels possible:'),
         const SizedBox(height: 8),
-        _step(Icons.self_improvement, 'Breathe for a minute', 'A short guided pause.', () => openCalm(context, widget.prefs)),
+        _step(Icons.self_improvement, 'Breathe for a minute', 'A short guided pause.', () => openBreathe(context, widget.prefs)),
         _step(Icons.water_drop_outlined, 'Do one basic thing', 'Drink water, eat something, step outside or stretch.', () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Pick just one. That is enough.')))),
         _step(Icons.swap_horiz, 'Lighten my day', 'Move lower-priority goals to tomorrow.', _lighten),
         _step(Icons.chat_bubble_outline, 'Reach out to someone', 'Send one friend a simple “thinking of you.” You do not have to explain.', () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('A short text is plenty.')))),

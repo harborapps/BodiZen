@@ -117,15 +117,21 @@ const _knownLinks = <String, String>{
   '7 days: Calm minute': 'calm',
   'Weigh in once a week': 'weigh',
   'Log waist and hips this week': 'measure',
+  'Water with every meal': 'water',
+  'Stand up and move every hour': 'desk',
 };
 
 /// What can tick a goal for you, as shown in the goal editor.
 const goalLinks = <(String, String)>[
   ('', 'Nothing, I tick it'),
   ('workout', 'Finishing a workout'),
-  ('calm', 'Finishing the Calm timer'),
+  ('cardio', 'Logging cardio'),
+  ('calm', 'Finishing a breathing session'),
+  ('water', 'Reaching my water goal'),
+  ('desk', 'Taking a desk break'),
   ('weigh', 'Logging a weigh-in'),
   ('measure', 'Logging measurements'),
+  ('bp', 'Logging blood pressure'),
 ];
 
 String linkLabel(String link) {
@@ -134,7 +140,15 @@ String linkLabel(String link) {
     case 'workout':
       return 'Ticks itself when you finish a workout';
     case 'calm':
-      return 'Ticks itself when you finish the Calm timer';
+      return 'Ticks itself when you finish a breathing session';
+    case 'cardio':
+      return 'Ticks itself when you log cardio';
+    case 'water':
+      return 'Ticks itself when you reach your water goal';
+    case 'desk':
+      return 'Ticks itself when you take a desk break';
+    case 'bp':
+      return 'Ticks itself when you log your blood pressure';
     case 'weigh':
       return 'Ticks itself when you log a weigh-in';
     case 'measure':

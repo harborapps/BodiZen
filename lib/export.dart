@@ -7,11 +7,18 @@ import 'store.dart';
 import 'body.dart';
 import 'common.dart';
 import 'exercise.dart';
+import 'health_common.dart';
+import 'tracker.dart';
 import 'planner.dart';
 
 const _sections = <List<String>>[
   ['body', 'Weight and body measurements'],
   ['exercise', 'Workout log'],
+  ['tracker', 'Tracked workouts, cardio and routines'],
+  ['breathing', 'Breathing sessions'],
+  ['water', 'Water intake'],
+  ['bp', 'Blood pressure readings'],
+  ['desk', 'Desk breaks'],
   ['goals', 'Goals and planner'],
   ['profile', 'Profile settings (Male/Female, units, height)'],
 ];
@@ -96,6 +103,56 @@ Future<void> showExportDialog(BuildContext context, Store p) async {
       }
       add('workout_log.csv', sb.toString());
     }
+    if (picked['tracker'] == true) {
+      final ss = loadSessions(p);
+      data['tracker'] = {'sessions': [for (final s in ss) s.toJson()], 'routines': readList(p, 'wk_routines')};
+      final sb = StringBuffer('\uFEFF')..writeln(csvRow(['date', 'workout', 'minutes', 'exercise', 'set', 'reps', 'weight_kg', 'seconds', 'cardio_type', 'cardio_minutes', 'distance_km', 'note']));
+      for (final s in ss) {
+        for (final it in s.items) {
+          for (var k = 0; k < it.sets.length; k++) {
+            final t = it.sets[k];
+            sb.writeln(csvRow([s.date, s.title, s.minutes, it.name, k + 1, t.r, t.w, t.s, '', '', '', s.note]));
+          }
+        }
+        for (final c in s.cardio) {
+          sb.writeln(csvRow([s.date, s.title, s.minutes, '', '', '', '', '', c['type'], c['min'], c['km'], s.note]));
+        }
+      }
+      add('tracked_workouts.csv', sb.toString());
+    }
+    if (picked['breathing'] == true) {
+      final l = readList(p, 'breath_log');
+      data['breathing'] = {'sessions': l};
+      final sb = StringBuffer('\uFEFF')..writeln(csvRow(['date', 'pattern', 'seconds']));
+      for (final m in l) {
+        sb.writeln(csvRow([m['date'], m['p'], m['s']]));
+      }
+      add('breathing.csv', sb.toString());
+    }
+    if (picked['water'] == true) {
+      final w = readMap(p, 'water');
+      data['water'] = {'by_day_ml': w, 'goal_ml': p.getInt('water_goal_ml')};
+      final sb = StringBuffer('\uFEFF')..writeln(csvRow(['date', 'total_ml', 'drinks']));
+      for (final k in (w.keys.toList()..sort())) {
+        final l = [for (final v in w[k] as List) (v as num).toInt()];
+        sb.writeln(csvRow([k, l.fold<int>(0, (a, b) => a + b), l.length]));
+      }
+      add('water.csv', sb.toString());
+    }
+    if (picked['bp'] == true) {
+      final l = readList(p, 'bp_log');
+      data['bp'] = {'readings': l};
+      final sb = StringBuffer('\uFEFF')..writeln(csvRow(['date_time', 'systolic', 'diastolic', 'pulse', 'arm', 'note']));
+      for (final m in l) {
+        sb.writeln(csvRow([m['t'], m['s'], m['d'], m['p'], m['arm'], m['note']]));
+      }
+      add('blood_pressure.csv', sb.toString());
+    }
+    if (picked['desk'] == true) {
+      final l = p.getStringList('desk_log') ?? <String>[];
+      data['desk'] = {'breaks': l};
+      add('desk_breaks.csv', '\uFEFF${csvRow(['date_time'])}\n${l.map(csvCell).join('\n')}\n');
+    }
     if (picked['goals'] == true) {
       final goals = loadGoals(p);
       data['goals'] = {'goals': [for (final g in goals) g.toJson()]};
@@ -123,7 +180,7 @@ This zip contains only what you chose to include. The app never collects your na
 
 Files:
 - data.json: everything in one file. Use it to restore into BodiZen on a new phone (Settings > Import).
-- body_measurements.csv, workout_log.csv, goals.csv: spreadsheet-friendly (open in Excel, Google Sheets, Numbers).
+- body_measurements.csv, workout_log.csv, tracked_workouts.csv, breathing.csv, water.csv, blood_pressure.csv, desk_breaks.csv, goals.csv: spreadsheet-friendly (open in Excel, Google Sheets, Numbers).
 - profile.json: your Male/Female setting, units and height, if included.
 
 Units: weights are in kilograms and measurements in centimeters. Dates are YYYY-MM-DD.
@@ -176,6 +233,25 @@ Future<void> importFromZip(BuildContext context, Store p) async {
       for (final k in done.keys) {
         await p.setStringList('ex_done_$k', List<String>.from(done[k] as List));
       }
+    }
+    if (sec['tracker'] is Map) {
+      final t = Map<String, dynamic>.from(sec['tracker'] as Map);
+      await p.setString('wk_sessions', jsonEncode(t['sessions'] ?? []));
+      await p.setString('wk_routines', jsonEncode(t['routines'] ?? []));
+    }
+    if (sec['breathing'] is Map) {
+      await p.setString('breath_log', jsonEncode((sec['breathing'] as Map)['sessions'] ?? []));
+    }
+    if (sec['water'] is Map) {
+      final w = Map<String, dynamic>.from(sec['water'] as Map);
+      await p.setString('water', jsonEncode(w['by_day_ml'] ?? {}));
+      if (w['goal_ml'] is num) await p.setInt('water_goal_ml', (w['goal_ml'] as num).toInt());
+    }
+    if (sec['bp'] is Map) {
+      await p.setString('bp_log', jsonEncode((sec['bp'] as Map)['readings'] ?? []));
+    }
+    if (sec['desk'] is Map) {
+      await p.setStringList('desk_log', List<String>.from(((sec['desk'] as Map)['breaks'] ?? const []) as List));
     }
     if (sec['goals'] is Map) {
       await p.setString('goals', jsonEncode((sec['goals'] as Map)['goals'] ?? []));

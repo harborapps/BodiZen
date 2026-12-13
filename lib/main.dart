@@ -5,6 +5,10 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 import 'about.dart';
+import 'breathe.dart';
+import 'desk.dart';
+import 'health.dart';
+import 'water.dart';
 import 'cloud.dart';
 import 'export.dart';
 import 'exercise.dart';
@@ -98,6 +102,10 @@ class _HomePageState extends State<HomePage> {
     switch (id) {
       case 'fitness':
         return FitnessPage(prefs: prefs!, sex: sex, teen: teen, onSex: _setSex);
+      case 'breathe':
+        return BreathePage(prefs: prefs!);
+      case 'health':
+        return HealthPage(prefs: prefs!, sex: sex, teen: teen, onSex: _setSex);
       default:
         return _goalsHome();
     }
@@ -119,6 +127,8 @@ class _HomePageState extends State<HomePage> {
     try {
       await schedulePlanner(notifications, prefs!);
       await scheduleExtras(notifications, prefs!);
+      await scheduleWater(notifications, prefs!);
+      await scheduleDesk(notifications, prefs!);
     } catch (_) {}
   }
 

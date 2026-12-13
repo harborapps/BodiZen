@@ -18,7 +18,6 @@ class ExtrasPanel extends StatefulWidget {
 class _ExtrasPanelState extends State<ExtrasPanel> {
   static const items = <(String, String, String)>[
     ('relief', 'Pain and tension relief', 'Search or pick where it hurts for gentle ways to ease it (Fitness tab)'),
-    ('calm', 'Calm timer', 'One-minute breathing under Fitness'),
     ('rough', 'Rough-day mode', 'A gentler plan for hard days'),
     ('egg', 'Hatching egg', 'Shows your progress as an egg that slowly cracks (on the Goals tab)'),
     ('backup', 'Backup reminder', 'A gentle monthly nudge to export your data'),
