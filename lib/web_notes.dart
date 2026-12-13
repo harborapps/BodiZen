@@ -19,7 +19,7 @@ const updateNotes = <UpdateNote>[
 ];
 
 /// Always points at the newest release (each build is published as the latest release).
-const apkUrl = 'https://github.com/jbecher728/BodiZen/releases/latest/download/bodizen-arm64.apk';
+const apkUrl = 'https://github.com/harborapps/BodiZen/releases/latest/download/bodizen-arm64.apk';
 
 const dataNoteText =
     'This web version saves everything only in this browser, on this device. Nothing is sent to any server, so no one else can see it, and it also cannot be recovered for you.\n\n'

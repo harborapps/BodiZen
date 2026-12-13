@@ -7,12 +7,12 @@ class FamilyApp {
 }
 
 const familyApps = <FamilyApp>[
-  FamilyApp('shell', 'Shell', 'A private personal-growth companion: six areas of life, short lessons, check-ins and reflection.', 'https://jbecher728.github.io/Successful-life/',
-      'https://github.com/jbecher728/Successful-life/releases/latest/download/successful-life-arm64.apk'),
-  FamilyApp('bodizen', 'BodiZen', 'Strength, stretching and pain relief in one calm app.', 'https://jbecher728.github.io/BodiZen/',
-      'https://github.com/jbecher728/BodiZen/releases/latest/download/bodizen-arm64.apk'),
-  FamilyApp('spark', 'Spark', 'Random ideas, one tap at a time: hooks, small growth actions and things to create.', 'https://jbecher728.github.io/Spark/',
-      'https://github.com/jbecher728/Spark/releases/latest/download/app-release.apk'),
+  FamilyApp('shell', 'Shell', 'A private personal-growth companion: six areas of life, short lessons, check-ins and reflection.', 'https://harborapps.github.io/Successful-life/',
+      'https://github.com/harborapps/Successful-life/releases/latest/download/successful-life-arm64.apk'),
+  FamilyApp('bodizen', 'BodiZen', 'Strength, stretching and pain relief in one calm app.', 'https://harborapps.github.io/BodiZen/',
+      'https://github.com/harborapps/BodiZen/releases/latest/download/bodizen-arm64.apk'),
+  FamilyApp('spark', 'Spark', 'Random ideas, one tap at a time: hooks, small growth actions and things to create.', 'https://harborapps.github.io/Spark/',
+      'https://github.com/harborapps/Spark/releases/latest/download/app-release.apk'),
 ];
 
 Future<void> _go(BuildContext context, String url) async {

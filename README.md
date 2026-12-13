@@ -2,7 +2,7 @@
 
 Strength, stretching and pain relief in one calm, private app. No account, no ads, and your data stays on your device.
 
-BodiZen began as the fitness and body-care side of [Shell](https://github.com/jbecher728/Successful-life) and is now its own app.
+BodiZen began as the fitness and body-care side of [Shell](https://github.com/harborapps/Successful-life) and is now its own app.
 
 ## What it does
 
@@ -17,8 +17,8 @@ Every extra can be switched off under Settings > Look and extras. **About > Try 
 
 ## Get it
 
-- **Web app (works on iPhone too):** https://jbecher728.github.io/BodiZen/ (on iPhone, Share > Add to Home Screen)
-- **Android:** https://github.com/jbecher728/BodiZen/releases/latest/download/bodizen-arm64.apk
+- **Web app (works on iPhone too):** https://harborapps.github.io/BodiZen/ (on iPhone, Share > Add to Home Screen)
+- **Android:** https://github.com/harborapps/BodiZen/releases/latest/download/bodizen-arm64.apk
 
 ## Builds
 
