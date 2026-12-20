@@ -7,6 +7,7 @@ BodiZen began as the fitness and body-care side of [Shell](https://github.com/ha
 ## What it does
 
 - **Fitness:** stick-figure exercise guides for strength and bodyweight training (including pull-up progressions), male and female versions, and a Deep Core Foundation set.
+- **Health > Basics:** a daily checklist of simple, evidence-based habits (walk after meals, morning daylight, 20–30 minutes of movement, strength training twice a week, steady wake time, screens off before bed) and a push-up test rated against CSEP norms by age group, with saved results.
 - **Body:** optional weight and measurement tracking with simple ratio guidance (hidden in Teen mode).
 - **Relief:** search or pick where you feel tight or sore for 200 common aches, strains and tension patterns, with gentle ideas to ease them, when to see a professional, and urgent warning signs. General information only, not medical advice. Content should be reviewed by a clinician before any store release.
 - **Goals:** a simple planner with repeating goals, forgiving streaks, 7-day challenges and a rough-day mode.
