@@ -20,7 +20,9 @@ Future<void> _go(BuildContext context, String url) async {
   if (!ok && context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not open the link.')));
 }
 
-/// "Try our other apps": each with a link to its web app and its Android APK.
+const harborUrl = 'https://harborapps.github.io/Harbor/';
+
+/// "Try our other apps": one link to Harbor, the page that lists every app.
 class OtherAppsSection extends StatelessWidget {
   final String currentId;
   const OtherAppsSection({super.key, required this.currentId});
@@ -29,26 +31,18 @@ class OtherAppsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const Padding(padding: EdgeInsets.only(top: 20, bottom: 6), child: Text('Try our other apps', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold))),
-      const Text('Small, private apps made by the same person. Same promise: no accounts, and your data stays on your device. Each one works in your browser, and Android users can install the app.', style: TextStyle(height: 1.4)),
-      const SizedBox(height: 8),
-      for (final a in familyApps)
-        Card(
-          elevation: 0,
-          margin: const EdgeInsets.only(top: 8),
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(a.id == currentId ? '${a.name}  (this app)' : a.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-              const SizedBox(height: 4),
-              Text(a.blurb, style: const TextStyle(fontSize: 13)),
-              const SizedBox(height: 8),
-              Wrap(spacing: 8, runSpacing: 4, children: [
-                if (a.id != currentId) OutlinedButton.icon(onPressed: () => _go(context, a.web), icon: const Icon(Icons.open_in_browser, size: 18), label: const Text('Open web app')),
-                OutlinedButton.icon(onPressed: () => _go(context, a.apk), icon: const Icon(Icons.android, size: 18), label: const Text('Android APK')),
-              ]),
-            ]),
-          ),
+      const Text('Small, private apps made by the same person. Same promise: no accounts, and your data stays on your device. See them all on Harbor.', style: TextStyle(height: 1.4)),
+      const SizedBox(height: 10),
+      Card(
+        elevation: 0,
+        child: ListTile(
+          leading: const Icon(Icons.sailing_outlined),
+          title: const Text('Harbor', style: TextStyle(fontWeight: FontWeight.w700)),
+          subtitle: const Text('Every app in one place, with web and Android links'),
+          trailing: const Icon(Icons.open_in_new),
+          onTap: () => _go(context, harborUrl),
         ),
+      ),
     ]);
   }
 }
