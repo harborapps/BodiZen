@@ -146,7 +146,7 @@ class _WaterPageState extends State<WaterPage> {
               content: Column(mainAxisSize: MainAxisSize.min, children: [
                 TextField(controller: c, keyboardType: TextInputType.number, decoration: InputDecoration(suffixText: metric ? 'ml' : 'oz')),
                 const SizedBox(height: 8),
-                const Text('Many adults do well with about 2 to 3 litres (68 to 100 oz) a day from drinks, more in heat or when you sweat a lot. If a doctor has given you a fluid limit, use theirs.', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                const Text('Many adults do well with about 2 to 3 liters (68 to 100 oz) a day from drinks, more in heat or when you sweat a lot. If a doctor has given you a fluid limit, use theirs.', style: TextStyle(fontSize: 12, color: Colors.grey)),
               ]),
               actions: [
                 TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
