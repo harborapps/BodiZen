@@ -185,7 +185,7 @@ class _WaterPageState extends State<WaterPage> {
     final on = p.getBool('water_rem') == true;
     final hit = week.where((d) => waterOn(p, dayKey(d)) >= goal).length;
     return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('Water', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      Text('Water', style: pageTitle),
       const SizedBox(height: 12),
       Center(
         child: SizedBox(

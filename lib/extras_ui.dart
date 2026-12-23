@@ -32,7 +32,7 @@ class _ExtrasPanelState extends State<ExtrasPanel> {
   @override
   Widget build(BuildContext context) {
     final p = widget.prefs;
-    final mode = p.getString('theme_mode') ?? 'system';
+    final mode = p.getString('theme_mode') ?? 'dark';
     final scale = p.getDouble('text_scale') ?? 1.0;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const Text('Appearance', style: TextStyle(fontWeight: FontWeight.bold)),

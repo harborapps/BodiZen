@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 // BodiZen look: warm sand, teal line work, cream fill, gold spark.
-const _bg = Color(0xFFEFE4CF);
-const _teal = Color(0xFF21877C);
-const _cream = Color(0xFFFFF3DA);
-const _brainFill = Color(0xFFFFE9C2);
+const _bg = Color(0xFF121419);
+const _teal = Color(0xFF2BB3A3);
+const _cream = Color(0xFF1D2027);
+const _brainFill = Color(0xFF242832);
 const _gold = Color(0xFFF2A516);
-const _ink = Color(0xFF1B3B38);
+const _ink = Color(0xFFFFFFFF);
 
 /// About 2.3 seconds: a head draws itself in, a brain traces itself inside it
 /// (the same line-drawn brain as Spark), calm closed eyes appear, strong arms

@@ -124,7 +124,7 @@ class _FitnessPageState extends State<FitnessPage> {
     final hist = _history();
     final strength = _strengthDaysThisWeek();
     return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('Basics and push-up test', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      Text('Basics and push-up test', style: pageTitle),
       const Text('A simple push-up check and a few daily basics with good evidence behind them.', style: TextStyle(color: Colors.grey)),
       const SizedBox(height: 16),
       sectionTitle('Daily basics', sub: '${today.length} of ${dailyBasics.length} today · strength $strength/2 this week'),

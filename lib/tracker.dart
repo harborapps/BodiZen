@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
+import 'checkins.dart';
 import 'common.dart';
 import 'exercise.dart';
 import 'health_common.dart';
+import 'muscle_map.dart';
 import 'planner.dart';
 import 'store.dart';
 import 'theme.dart';
@@ -112,6 +114,7 @@ Future<List<String>> markWorkoutDone(Store p, {bool cardio = false}) async {
   }
   final t = await autoTick(p, 'workout');
   if (cardio) t.addAll(await autoTick(p, 'cardio'));
+  await rescheduleCheckins(p);
   return t;
 }
 
@@ -225,7 +228,7 @@ class _TrackerPageState extends State<TrackerPage> {
     }
     final recent = all.reversed.take(40).toList();
     return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('Tracker', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      Text('Tracker', style: pageTitle),
       const Text('Log sets, reps, weights and cardio. See last time\'s numbers and your bests.', style: TextStyle(color: Colors.grey)),
       const SizedBox(height: 12),
       Card(
@@ -556,7 +559,11 @@ class _LiveWorkoutPageState extends State<LiveWorkoutPage> {
         padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Expanded(child: Text(it.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold))),
+            () {
+              final (a, b) = musclesFor(it.ex, it.name);
+              return a.isEmpty && b.isEmpty ? const SizedBox.shrink() : Padding(padding: const EdgeInsets.only(right: 10), child: MiniMuscles(primary: a, secondary: b, height: 44));
+            }(),
+            Expanded(child: Text(it.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic))),
             PopupMenuButton<String>(
               onSelected: (v) => setState(() {
                 if (v == 'remove') items.remove(it);

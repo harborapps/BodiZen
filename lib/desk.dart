@@ -128,7 +128,7 @@ class _DeskPageState extends State<DeskPage> {
     final todayN = log.where((s) => s.startsWith(today)).length;
     const wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('Desk breaks', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      Text('Desk breaks', style: pageTitle),
       Text(todayN == 0 ? 'Sitting still for hours stiffens your neck, back and hips. A one-minute stretch every so often helps.' : 'Breaks today: $todayN. Nice.', style: const TextStyle(color: Colors.grey)),
       const SizedBox(height: 12),
       FilledButton.icon(onPressed: _breakNow, icon: const Icon(Icons.accessibility_new), label: const Text('Take a break now')),

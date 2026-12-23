@@ -5,9 +5,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'theme.dart';
 import 'package:flutter/services.dart' show rootBundle, HapticFeedback;
 import 'store.dart';
 import 'tracker.dart';
+import 'trainer.dart';
 import 'common.dart';
 import 'figure.dart';
 import 'relief.dart';
@@ -184,11 +186,9 @@ class _ExercisePageState extends State<ExercisePage> {
   }
 
   Future<void> _finish() async {
-    final log = widget.prefs.getStringList('ex_log') ?? <String>[];
-    if (!log.contains(_today)) log.add(_today);
-    await widget.prefs.setStringList('ex_log', log);
-    final ticked = await autoTick(widget.prefs, 'workout');
+    final ticked = await markWorkoutDone(widget.prefs);
     if (mounted) {
+      setState(() {});
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Workout logged. Nice work showing up for yourself.${tickedNote(ticked)}')));
     }
   }
@@ -207,7 +207,7 @@ class _ExercisePageState extends State<ExercisePage> {
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
         child: SingleChildScrollView(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(e.name, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            Text(e.name, style: pageTitle),
             const SizedBox(height: 4),
             Text('${exCats[e.cat]}  •  ${exLevels[e.level]}', style: const TextStyle(color: Colors.grey)),
             const SizedBox(height: 12),
@@ -270,17 +270,19 @@ class _ExercisePageState extends State<ExercisePage> {
     final sex = widget.sex;
     final sessionEx = session.map((id) => byId[id]).whereType<Exercise>().toList();
     return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('Workouts', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 6),
-      const Card(
+      TrainerPlanCard(prefs: widget.prefs, lib: list, sex: sex, teen: widget.teen, level: level, onOpen: _open),
+      const SizedBox(height: 8),
+      Card(
         elevation: 0,
-        color: Color(0xFFFFF7E6),
-        child: Padding(
+        color: tint(context, const Color(0xFFFFF7E6)),
+        child: const Padding(
           padding: EdgeInsets.all(12),
           child: Text('General fitness information, not medical advice. Stop if you feel pain, dizziness or unwell. Check with a doctor first if you are pregnant, recovering from injury or have a health condition.', style: TextStyle(fontSize: 12)),
         ),
       ),
-      const SizedBox(height: 10),
+      const SizedBox(height: 18),
+      Text('Build your own mix', style: pageTitle),
+      const SizedBox(height: 6),
       Text('Tailored for: ${sex == 'male' ? 'Male' : 'Female'} body. Change in Settings.', style: const TextStyle(color: Colors.grey)),
       const SizedBox(height: 10),
       SegmentedButton<int>(

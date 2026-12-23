@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'theme.dart';
 
 String dayKey(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
@@ -22,7 +23,7 @@ class SexGate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('Choose your body type', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      Text('Choose your body type', style: pageTitle),
       const SizedBox(height: 10),
       Text(message),
       const SizedBox(height: 16),

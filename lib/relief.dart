@@ -79,7 +79,7 @@ class _ReliefPageState extends State<ReliefPage> {
           child: ListView(padding: const EdgeInsets.fromLTRB(20, 0, 20, 20), children: [
             Text(_regionName(it.region).toUpperCase(), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: _coral)),
             const SizedBox(height: 4),
-            Text(it.name, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            Text(it.name, style: pageTitle),
             const SizedBox(height: 8),
             Text(it.what, style: const TextStyle(fontSize: 16, height: 1.4)),
             const SizedBox(height: 14),

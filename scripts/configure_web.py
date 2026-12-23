@@ -6,7 +6,7 @@ mf = Path('web/manifest.json')
 if mf.exists():
     d = json.loads(mf.read_text())
     d.update({'name': 'BodiZen', 'short_name': 'BodiZen', 'display': 'standalone',
-              'background_color': '#EFE4CF', 'theme_color': '#21877C',
+              'background_color': '#121419', 'theme_color': '#21877C',
               'description': 'Strength, stretching and pain relief. Your data stays on this device.'})
     mf.write_text(json.dumps(d, indent=2))
 ix = Path('web/index.html')
@@ -16,8 +16,8 @@ if ix.exists():
     h = re.sub(r'(<meta name="apple-mobile-web-app-title" content=")[^"]*', r'\1BodiZen', h)
     if 'apple-mobile-web-app-capable' not in h:
         h = h.replace('</head>', '  <meta name="apple-mobile-web-app-capable" content="yes">\n</head>')
-    if 'background:#EFE4CF' not in h:
-        h = h.replace('</head>', '  <style>html,body{background:#EFE4CF;}</style>\n</head>')
+    if 'background:#121419' not in h:
+        h = h.replace('</head>', '  <style>html,body{background:#121419;}</style>\n</head>')
     ix.write_text(h)
 import shutil
 for src, dst in [('icons/web/icons', 'web/icons'), ('icons/web/favicon.png', 'web/favicon.png'), ('icons/web/apple-touch-icon.png', 'web/icons/apple-touch-icon.png')]:

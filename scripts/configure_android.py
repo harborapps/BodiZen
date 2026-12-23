@@ -123,7 +123,7 @@ print('Icon installed')
 # Sand launch background so the start-up animation follows without a white flash.
 for f in res.glob('drawable*/launch_background.xml'):
     lt = f.read_text()
-    lt = re.sub(r'<item android:drawable="[^"]*"\s*/>', '<item><shape><solid android:color="#FFEFE4CF"/></shape></item>', lt)
+    lt = re.sub(r'<item android:drawable="[^"]*"\s*/>', '<item><shape><solid android:color="#FF121419"/></shape></item>', lt)
     f.write_text(lt)
 print('Launch background set')
 

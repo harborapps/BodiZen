@@ -185,7 +185,7 @@ class _BpPageState extends State<BpPage> {
     final last = all.isEmpty ? null : all.last;
     final recent = all.length > 30 ? all.sublist(all.length - 30) : all;
     return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('Blood pressure', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      Text('Blood pressure', style: pageTitle),
       const SizedBox(height: 10),
       Row(children: [
         Expanded(child: FilledButton.icon(onPressed: _add, icon: const Icon(Icons.add), label: const Text('Add reading'))),

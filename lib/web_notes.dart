@@ -11,6 +11,7 @@ class UpdateNote {
 
 /// Newest first. Only the latest five are shown.
 const updateNotes = <UpdateNote>[
+  UpdateNote('b0.6', 'Your personal trainer', 'A new dark look. Workouts now open with a daily plan (Push, Pull, Legs, Core or Full Body) picked from your most rested muscles, with front and back muscle maps, a recovery view and a muscle diagram on every exercise. Set your equipment, swap the plan or get a new mix. Trainer check-ins: up to 6 notifications a day at times you choose (Settings, Notifications).'),
   UpdateNote('b0.5', 'Tracker, breathing, water, blood pressure and desk breaks', 'Fitness has a new Tracker for sets, reps, weights and cardio, with last time\'s numbers, routines, a rest timer and personal bests. A new Breathe tab has six guided patterns. A new Health tab holds Body, Water (with reminders), Blood pressure (with a PDF report for your doctor) and Desk breaks (stretch and posture reminders). Goals can tick themselves from all of them.'),
   UpdateNote('b0.4', 'Goals that tick themselves', 'Link a goal to a workout, the Calm timer, a weigh-in or measurements, and it ticks itself when you do it. Exercises added to goals tick when you check them off in a workout.'),
   UpdateNote('b0.3', 'Goal ideas', 'The Goals tab now explains how it works and suggests body and health goals, some picked from your own week (workouts, weigh-ins, calm minutes). Add any of them with one tap.'),

@@ -6,6 +6,7 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 import 'about.dart';
 import 'breathe.dart';
+import 'checkins.dart';
 import 'desk.dart';
 import 'health.dart';
 import 'water.dart';
@@ -129,6 +130,7 @@ class _HomePageState extends State<HomePage> {
       await scheduleExtras(notifications, prefs!);
       await scheduleWater(notifications, prefs!);
       await scheduleDesk(notifications, prefs!);
+      await scheduleCheckins(notifications, prefs!);
     } catch (_) {}
   }
 
@@ -155,7 +157,7 @@ class _HomePageState extends State<HomePage> {
         builder: (ctx) => const AlertDialog(title: Text('Data deleted'), content: Text('Close the app completely and reopen it to start fresh.')));
   }
 
-  Widget title(String text) => Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(text, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)));
+  Widget title(String text) => Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(text, style: pageTitle));
   Widget panel(Widget child) => Card(elevation: 0, color: cardBg(context), child: Padding(padding: const EdgeInsets.all(18), child: child));
 
   @override
@@ -262,6 +264,9 @@ class _HomePageState extends State<HomePage> {
             ? 'Teen mode (ages 13–17), used with a parent or guardian’s approval. It hides weight and BMI tracking, advanced workouts and Deep Core Foundation exercises. The app switches to Adult mode automatically on your 18th birthday. Your birthday is only stored on this phone.'
             : 'Adult mode (18+).')),
         const SizedBox(height: 14),
+        title('Notifications'),
+        panel(CheckinsPanel(prefs: prefs!)),
+        const SizedBox(height: 14),
         title('Look and extras'),
         panel(ExtrasPanel(prefs: prefs!, onChanged: () async {
           await _schedule();
@@ -325,7 +330,7 @@ class _RootState extends State<Root> {
     });
   }
   @override Widget build(BuildContext context) {
-    if (!ready) return const ColoredBox(color: Color(0xFFEFE4CF));
+    if (!ready) return const ColoredBox(color: Color(0xFF121419));
     final show = !splashDone && store!.getBool('splash_off') != true && !MediaQuery.of(context).disableAnimations;
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 300),

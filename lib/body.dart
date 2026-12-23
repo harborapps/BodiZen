@@ -277,7 +277,7 @@ class _BodyPageState extends State<BodyPage> {
   Widget build(BuildContext context) {
     if (widget.teen) {
       return ListView(padding: const EdgeInsets.all(18), children: [
-        const Text('Body', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+        Text('Body', style: pageTitle),
         const SizedBox(height: 12),
         _card(const Text('Teen bodies grow and change at very different speeds, and that is completely normal. So Teen mode does not track weight, BMI or body measurements. Focus on how you feel: energy, strength, sleep and mood. If you have questions about growth or health, a doctor can check it properly with growth charts. You can still use Workouts and the journal.', style: TextStyle(height: 1.4))),
       ]);
@@ -287,7 +287,7 @@ class _BodyPageState extends State<BodyPage> {
     }
     final last = log.isEmpty ? null : log.last;
     return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('Body', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      Text('Body', style: pageTitle),
       const SizedBox(height: 4),
       const Text('Optional. Everything stays on this device.'),
       const SizedBox(height: 12),

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'theme.dart';
 import 'common.dart';
 import 'planner.dart';
 import 'store.dart';
@@ -66,7 +67,7 @@ class _CalmPageState extends State<CalmPage> with SingleTickerProviderStateMixin
   @override
   Widget build(BuildContext context) {
     return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('Calm', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      Text('Calm', style: pageTitle),
       const SizedBox(height: 4),
       const Text('A short pause to slow down. Breathe in for 4, out for 6.'),
       const SizedBox(height: 16),

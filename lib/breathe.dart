@@ -154,7 +154,7 @@ class _BreathePageState extends State<BreathePage> with SingleTickerProviderStat
     final week = log.where((m) => t0.difference(DateTime.parse('${m['date']}')).inDays < 7).toList();
     final weekMin = week.fold<int>(0, (a, m) => a + ((m['s'] as num?)?.toInt() ?? 0)) ~/ 60;
     return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('Breathe', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      Text('Breathe', style: pageTitle),
       Text(week.isEmpty ? 'Pick a pattern and follow the circle.' : 'This week: ${week.length} session${week.length == 1 ? '' : 's'}, $weekMin min', style: const TextStyle(color: Colors.grey)),
       const SizedBox(height: 12),
       if (!running)
